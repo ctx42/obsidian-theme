@@ -11,6 +11,16 @@ are colored the way a code editor colors Markdown.
 - Links are blue, folders in the file list are blue, and the accent is a
   muted magenta.
 
+![Reading view with the file list and the outline](screenshots/overview.png)
+
+![Markdown source next to its reading view](screenshots/editing.png)
+
+![Tasks, a table, and callouts, with the backlinks](screenshots/callouts.png)
+
+![The graph view](screenshots/graph.png)
+
+![The command palette over live preview](screenshots/palette.png)
+
 ## Install
 
 From Obsidian: open Settings, Appearance, Themes, Manage, search for
@@ -49,6 +59,7 @@ npm install
 npm run colors              # take the latest colors, rewrite the palette
 npm run colors -- --check   # fail when the colors are out of date
 npm run deploy -- ~/notes   # copy the theme into a vault to try it
+npm run screenshots         # take the screenshots again
 npm run lint                # check theme.css with the Obsidian CSS rules
 npm test                    # test the scripts
 ```
@@ -61,6 +72,30 @@ file it uses the copy here as it is.
 To change a color, change the latest `ctx42-theme.yaml`, raise its version, and
 run `npm run colors` here. To change how the theme uses colors, edit
 `theme.css` outside the palette block.
+
+## Screenshots
+
+The pictures in `screenshots/` and the theme store picture
+`screenshot.png` (512x288) come from the vault in `sample-vault/`.
+Take them again after a change to the theme or the notes:
+
+```sh
+npm run screenshots
+```
+
+The script copies the sample vault and the theme to a temp folder. It starts
+Obsidian there with a settings folder of its own, so it never opens your
+vaults or changes your Obsidian settings. On Linux it runs without a window;
+set `SHOW=1` to watch it. It needs Obsidian installed; set `OBSIDIAN_BIN` to
+the Obsidian program when it is not in a usual place.
+
+- To change what a picture shows, edit the notes in `sample-vault/`.
+- To add, remove, or rearrange a picture, edit the `SHOTS` list at the top
+  of `scripts/screenshots.mjs`. Each shot opens notes and panels through
+  Obsidian's `app` object, the same one plugins use. Then add the picture
+  to this README.
+- The graph view places its dots at random, so `graph.png` changes a little
+  on every run.
 
 ## Release
 

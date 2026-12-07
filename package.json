@@ -8,6 +8,7 @@
   "scripts": {
     "colors": "node scripts/colors.mjs",
     "deploy": "node scripts/deploy.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
     "lint": "stylelint \"**/*.css\"",
     "test": "node --test",
     "preversion": "node scripts/colors.mjs --check",

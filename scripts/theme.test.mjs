@@ -22,6 +22,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const colors = join(here, "colors.mjs");
 const deploy = join(here, "deploy.mjs");
+const screenshots = join(here, "screenshots.mjs");
 
 function spec(version, page) {
     return [
@@ -220,4 +221,18 @@ test("deploy refuses a folder that is not a vault", () => {
     assert.equal(have.code, 1, have.out);
     assert.match(have.out, /not an Obsidian vault/);
     assert.equal(existsSync(join(vault, ".obsidian")), false);
+});
+
+test("screenshots refuses when Obsidian is not found", () => {
+    const { dir } = setup(null);
+    const bin = join(dir, "no-obsidian");
+
+    const r = spawnSync(process.execPath, [screenshots], {
+        cwd: dir,
+        env: { ...process.env, OBSIDIAN_BIN: bin },
+        encoding: "utf8",
+    });
+
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stderr, /no Obsidian at .*no-obsidian; set OBSIDIAN_BIN/);
 });

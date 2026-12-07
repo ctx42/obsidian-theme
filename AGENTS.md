@@ -9,9 +9,12 @@ colors in step with `ctx42-theme.yaml`. See README.md for the color flow.
 npm test                    # node --test: scripts/theme.test.mjs
 npm run lint                # stylelint with stylelint-config-obsidianmd
 npm run colors -- --check   # palette and ctx42-theme.yaml up to date
+npm run screenshots         # retake screenshots/ and screenshot.png
 ```
 
-Run all three before calling work done; CI runs them too.
+Run the first three before calling work done; CI runs them too. Run
+`npm run screenshots` after a change that shows in the pictures, and look
+at them; it needs Obsidian, so CI does not run it.
 
 ## Rules
 
@@ -28,3 +31,4 @@ Run all three before calling work done; CI runs them too.
 - Scripts are plain Node ESM with no build step; each carries the SPDX
   header.
 - Versions and release tags are made by `npm version` (see README.md).
+- `sample-vault/` holds only made-up notes; never copy a real vault into it.
