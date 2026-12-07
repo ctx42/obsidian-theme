@@ -1,0 +1,32 @@
+# Drafts a GitHub release with the theme files when a version tag is pushed.
+# The tag must equal the version in manifest.json, without a "v".
+name: Release
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag is the manifest version
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          version=$(node -p 'require("./manifest.json").version')
+          [ "$tag" = "$version" ] || {
+            echo "tag $tag is not the manifest version $version"
+            exit 1
+          }
+      - name: Create a draft release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          gh release create "$tag" --title="$tag" --generate-notes --draft \
+            manifest.json theme.css
