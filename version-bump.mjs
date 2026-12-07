@@ -1,0 +1,17 @@
+// SPDX-FileCopyrightText: (c) 2026 Rafal Zajac
+// SPDX-License-Identifier: MIT
+
+// Run by npm version: sets the version of manifest.json to the new package
+// version and adds it to versions.json with the minAppVersion it needs.
+
+import { readFileSync, writeFileSync } from "node:fs";
+
+const version = process.env.npm_package_version;
+
+const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
+manifest.version = version;
+writeFileSync("manifest.json", JSON.stringify(manifest, null, "\t") + "\n");
+
+const versions = JSON.parse(readFileSync("versions.json", "utf8"));
+versions[version] = manifest.minAppVersion;
+writeFileSync("versions.json", JSON.stringify(versions, null, "\t") + "\n");

@@ -1,0 +1,375 @@
+/* ctx42
+   A muted dark Obsidian theme: gray chrome, muted colors, and headings
+   and code colored as in the ctx42 Neovim colors. Dark mode only: ctx42
+   has no light colors yet.
+
+   Every color comes from the palette below, which npm run colors makes
+   from ctx42-theme.yaml; the rest of the theme uses only var(--ctx42-*).
+*/
+
+/* ctx42 palette: start. Made by npm run colors from ctx42-theme.yaml
+   version 1; change colors there, not here. */
+body {
+  --ctx42-deep: #0e0e0e;
+  --ctx42-page: #141414;
+  --ctx42-low-band: #1c1c1c;
+  --ctx42-band: #242424;
+  --ctx42-idle-frame: #333;
+  --ctx42-focus-frame: #505058;
+  --ctx42-faint: #585858;
+  --ctx42-muted: #6c6c6c;
+  --ctx42-soft: #a0a0a0;
+  --ctx42-body: #c8c8c8;
+  --ctx42-title: #e1e1e1;
+  --ctx42-red: #c47f6e;
+  --ctx42-red-bright: #d6927f;
+  --ctx42-green: #7fb3a3;
+  --ctx42-green-bright: #93c4b4;
+  --ctx42-sand: #c9b98f;
+  --ctx42-gold: #e0af68;
+  --ctx42-blue: #9aa5ce;
+  --ctx42-blue-bright: #b0badf;
+  --ctx42-magenta: #a582ad;
+  --ctx42-magenta-bright: #b896bf;
+  --ctx42-teal: #a9c9d6;
+  --ctx42-teal-bright: #bcd8e3;
+  --ctx42-orange: #cf9a6b;
+  --ctx42-diff-add: #27312e;
+  --ctx42-diff-new: #34443f;
+  --ctx42-diff-remove: #342724;
+  --ctx42-diff-change: #2c2e35;
+  --ctx42-error-bg: #49342f;
+  --ctx42-deep-rgb: 14, 14, 14;
+  --ctx42-page-rgb: 20, 20, 20;
+  --ctx42-low-band-rgb: 28, 28, 28;
+  --ctx42-band-rgb: 36, 36, 36;
+  --ctx42-idle-frame-rgb: 51, 51, 51;
+  --ctx42-focus-frame-rgb: 80, 80, 88;
+  --ctx42-faint-rgb: 88, 88, 88;
+  --ctx42-muted-rgb: 108, 108, 108;
+  --ctx42-soft-rgb: 160, 160, 160;
+  --ctx42-body-rgb: 200, 200, 200;
+  --ctx42-title-rgb: 225, 225, 225;
+  --ctx42-red-rgb: 196, 127, 110;
+  --ctx42-red-bright-rgb: 214, 146, 127;
+  --ctx42-green-rgb: 127, 179, 163;
+  --ctx42-green-bright-rgb: 147, 196, 180;
+  --ctx42-sand-rgb: 201, 185, 143;
+  --ctx42-gold-rgb: 224, 175, 104;
+  --ctx42-blue-rgb: 154, 165, 206;
+  --ctx42-blue-bright-rgb: 176, 186, 223;
+  --ctx42-magenta-rgb: 165, 130, 173;
+  --ctx42-magenta-bright-rgb: 184, 150, 191;
+  --ctx42-teal-rgb: 169, 201, 214;
+  --ctx42-teal-bright-rgb: 188, 216, 227;
+  --ctx42-orange-rgb: 207, 154, 107;
+  --ctx42-diff-add-rgb: 39, 49, 46;
+  --ctx42-diff-new-rgb: 52, 68, 63;
+  --ctx42-diff-remove-rgb: 52, 39, 36;
+  --ctx42-diff-change-rgb: 44, 46, 53;
+  --ctx42-error-bg-rgb: 73, 52, 47;
+}
+
+/* ctx42 palette: end */
+
+body {
+  --font-interface-theme: system-ui, -apple-system, "Segoe UI", roboto,
+    helvetica, arial, sans-serif;
+  --font-text-theme: system-ui, -apple-system, "Segoe UI", roboto,
+    helvetica, arial, sans-serif;
+  --font-monospace-theme: ui-monospace, "Cascadia Code", "JetBrains Mono",
+    "SFMono-Regular", menlo, consolas, monospace;
+  --font-weight: 400;
+  --bold-modifier: 200;
+  --line-height-normal: 1.6;
+  --line-height-tight: 1.3;
+  --radius-s: 2px;
+  --radius-m: 4px;
+  --radius-l: 6px;
+  --radius-xl: 8px;
+  --input-radius: 4px;
+  --input-border-width: 1px;
+  --checkbox-radius: 2px;
+  --toggle-radius: 2em;
+  --toggle-thumb-radius: 2em;
+  --tab-radius: 0;
+  --tab-radius-active: 0;
+  --tab-curve: 0;
+  --tag-radius: 2px;
+  --h1-size: 1.75em;
+  --h2-size: 1.4em;
+  --h3-size: 1.2em;
+  --h4-size: 1.05em;
+  --h5-size: 1em;
+  --h6-size: 0.95em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 650;
+  --h5-weight: 650;
+  --h6-weight: 600;
+  --h1-line-height: 1.25;
+  --h2-line-height: 1.3;
+  --h3-line-height: 1.35;
+  --h4-line-height: 1.4;
+  --h5-line-height: 1.4;
+  --h6-line-height: 1.4;
+  --inline-title-size: 1.75em;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.25;
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-decoration: none;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-decoration-style: dashed;
+  --link-weight: 400;
+  --link-unresolved-opacity: 1;
+  --heading-spacing: 1.4em;
+  --p-spacing: 1rem;
+  --divider-width: 1px;
+  --hr-thickness: 1px;
+  --blockquote-border-thickness: 2px;
+  --blockquote-font-style: normal;
+  --table-border-width: 1px;
+  --table-header-weight: 600;
+  --tag-border-width: 1px;
+  --tag-padding-x: 0.4em;
+  --tag-padding-y: 0.05em;
+  --tag-weight: 500;
+  --tag-decoration: none;
+  --callout-border-width: 1px;
+  --callout-padding: 0.8em 1em;
+  --checklist-done-decoration: line-through;
+  --tab-outline-width: 0;
+  --tab-font-weight: 500;
+}
+
+body.theme-dark {
+  --color-base-00: var(--ctx42-page);
+  --color-base-05: var(--ctx42-low-band);
+  --color-base-10: var(--ctx42-low-band);
+  --color-base-20: var(--ctx42-band);
+  --color-base-25: var(--ctx42-band);
+  --color-base-30: var(--ctx42-idle-frame);
+  --color-base-35: var(--ctx42-idle-frame);
+  --color-base-40: var(--ctx42-focus-frame);
+  --color-base-50: var(--ctx42-muted);
+  --color-base-60: var(--ctx42-muted);
+  --color-base-70: var(--ctx42-soft);
+  --color-base-100: var(--ctx42-title);
+  --color-red: var(--ctx42-red);
+  --color-orange: var(--ctx42-orange);
+  --color-yellow: var(--ctx42-sand);
+  --color-green: var(--ctx42-green);
+  --color-cyan: var(--ctx42-teal);
+  --color-blue: var(--ctx42-blue);
+  --color-purple: var(--ctx42-magenta);
+  --color-pink: var(--ctx42-magenta-bright);
+  --color-red-rgb: var(--ctx42-red-rgb);
+  --color-orange-rgb: var(--ctx42-orange-rgb);
+  --color-yellow-rgb: var(--ctx42-sand-rgb);
+  --color-green-rgb: var(--ctx42-green-rgb);
+  --color-cyan-rgb: var(--ctx42-teal-rgb);
+  --color-blue-rgb: var(--ctx42-blue-rgb);
+  --color-purple-rgb: var(--ctx42-magenta-rgb);
+  --color-pink-rgb: var(--ctx42-magenta-bright-rgb);
+
+  /* The accent, as the mc hot keys. Settings → Appearance → Accent color
+     still wins over it. */
+  --color-accent: var(--ctx42-magenta);
+  --color-accent-1: var(--ctx42-magenta-bright);
+  --color-accent-2: var(--ctx42-magenta-bright);
+  --interactive-accent: var(--ctx42-magenta);
+  --interactive-accent-hover: var(--ctx42-magenta-bright);
+  --text-accent: var(--ctx42-magenta);
+  --text-accent-hover: var(--ctx42-magenta-bright);
+  --text-on-accent: var(--ctx42-deep);
+  --text-on-accent-inverted: var(--ctx42-deep);
+  --background-primary: var(--ctx42-page);
+  --background-primary-alt: var(--ctx42-low-band);
+  --background-secondary: var(--ctx42-low-band);
+  --background-secondary-alt: var(--ctx42-deep);
+  --background-modifier-hover: var(--ctx42-band);
+  --background-modifier-active-hover: var(--ctx42-idle-frame);
+  --background-modifier-border: var(--ctx42-idle-frame);
+  --background-modifier-border-hover: var(--ctx42-focus-frame);
+  --background-modifier-border-focus: var(--ctx42-focus-frame);
+  --background-modifier-form-field: var(--ctx42-deep);
+  --background-modifier-error: var(--ctx42-error-bg);
+  --background-modifier-error-hover: var(--ctx42-error-bg);
+  --background-modifier-success: var(--ctx42-diff-add);
+  --background-modifier-message: var(--ctx42-band);
+  --background-modifier-cover: rgb(0 0 0 / 65%);
+  --text-normal: var(--ctx42-body);
+  --text-muted: var(--ctx42-soft);
+  --text-faint: var(--ctx42-muted);
+  --text-error: var(--ctx42-red);
+  --text-success: var(--ctx42-green);
+  --text-warning: var(--ctx42-gold);
+  --text-selection: var(--ctx42-focus-frame);
+  --text-highlight-bg: color-mix(in srgb, var(--ctx42-gold) 25%, transparent);
+  --caret-color: var(--ctx42-body);
+  --interactive-normal: var(--ctx42-band);
+  --interactive-hover: var(--ctx42-idle-frame);
+
+  /* Headings by level, as in Neovim's markdown. */
+  --h1-color: var(--ctx42-blue);
+  --h2-color: var(--ctx42-sand);
+  --h3-color: var(--ctx42-green);
+  --h4-color: var(--ctx42-teal);
+  --h5-color: var(--ctx42-magenta);
+  --h6-color: var(--ctx42-blue-bright);
+  --inline-title-color: var(--ctx42-title);
+
+  /* Links are blue, not teal: teal is as light as body text and is
+     hard to tell from it. */
+  --link-color: var(--ctx42-blue);
+  --link-color-hover: var(--ctx42-blue-bright);
+  --link-external-color: var(--ctx42-blue);
+  --link-external-color-hover: var(--ctx42-blue-bright);
+  --link-unresolved-color: var(--ctx42-orange);
+
+  /* Code, as in Neovim. */
+  --code-background: var(--ctx42-low-band);
+  --ctx42-inline-code: var(--ctx42-teal);
+  --ctx42-inline-code-background: var(--ctx42-band);
+  --code-normal: var(--ctx42-body);
+  --code-comment: var(--ctx42-muted);
+  --code-keyword: var(--ctx42-magenta);
+  --code-function: var(--ctx42-blue);
+  --code-string: var(--ctx42-green);
+  --code-operator: var(--ctx42-teal);
+  --code-property: var(--ctx42-blue);
+  --code-punctuation: var(--ctx42-body);
+  --code-tag: var(--ctx42-blue);
+  --code-value: var(--ctx42-orange);
+  --code-important: var(--ctx42-sand);
+  --code-size: 0.92em;
+  --blockquote-border-color: var(--ctx42-focus-frame);
+  --blockquote-background-color: var(--ctx42-band);
+  --blockquote-color: var(--ctx42-soft);
+  --list-marker-color: var(--ctx42-sand);
+  --list-marker-color-hover: var(--ctx42-magenta);
+  --list-marker-color-collapsed: var(--ctx42-sand);
+  --checkbox-color: var(--ctx42-green);
+  --checkbox-color-hover: var(--ctx42-green-bright);
+  --checkbox-marker-color: var(--ctx42-deep);
+  --checkbox-border-color: var(--ctx42-muted);
+  --checkbox-border-color-hover: var(--ctx42-magenta);
+  --checklist-done-color: var(--ctx42-muted);
+  --titlebar-background: var(--ctx42-deep);
+  --titlebar-background-focused: var(--ctx42-deep);
+  --titlebar-text-color-focused: var(--ctx42-soft);
+  --ribbon-background: var(--ctx42-deep);
+  --ribbon-background-collapsed: var(--ctx42-deep);
+  --status-bar-background: var(--ctx42-deep);
+  --status-bar-text-color: var(--ctx42-muted);
+  --status-bar-border-color: var(--ctx42-idle-frame);
+  --divider-color: var(--ctx42-idle-frame);
+  --hr-color: var(--ctx42-idle-frame);
+  --tab-background-active: var(--ctx42-page);
+  --tab-container-background: var(--ctx42-low-band);
+  --tab-text-color: var(--ctx42-muted);
+  --tab-text-color-active: var(--ctx42-soft);
+  --tab-text-color-focused: var(--ctx42-soft);
+  --tab-text-color-focused-active: var(--ctx42-title);
+  --tab-text-color-focused-highlighted: var(--ctx42-title);
+  --tab-text-color-focused-active-current: var(--ctx42-title);
+  --tab-divider-color: var(--ctx42-idle-frame);
+
+  /* The file list: folders blue as in mc and ls, the current file on the
+     mc cursor gray. */
+  --nav-item-color: var(--ctx42-body);
+  --nav-item-color-hover: var(--ctx42-title);
+  --nav-item-color-active: var(--ctx42-title);
+  --nav-item-background-hover: var(--ctx42-band);
+  --nav-item-background-active: var(--ctx42-focus-frame);
+  --nav-collapse-icon-color: var(--ctx42-muted);
+  --ctx42-folder: var(--ctx42-blue);
+  --icon-color: var(--ctx42-muted);
+  --icon-color-hover: var(--ctx42-title);
+  --icon-color-active: var(--ctx42-magenta);
+  --scrollbar-bg: var(--ctx42-low-band);
+  --scrollbar-thumb-bg: var(--ctx42-band);
+  --scrollbar-active-thumb-bg: var(--ctx42-focus-frame);
+  --indentation-guide-color: var(--ctx42-idle-frame);
+  --indentation-guide-color-active: var(--ctx42-focus-frame);
+  --tag-color: var(--ctx42-teal);
+  --tag-color-hover: var(--ctx42-teal-bright);
+  --tag-background: color-mix(in srgb, var(--ctx42-teal) 12%, transparent);
+  --tag-background-hover:
+    color-mix(in srgb, var(--ctx42-teal) 20%, transparent);
+  --tag-border-color: color-mix(in srgb, var(--ctx42-teal) 40%, transparent);
+  --tag-border-color-hover: var(--ctx42-teal);
+  --table-border-color: var(--ctx42-idle-frame);
+  --table-header-background: var(--ctx42-low-band);
+  --table-header-color: var(--ctx42-title);
+  --table-header-border-color: var(--ctx42-idle-frame);
+  --table-text-color: var(--ctx42-body);
+  --table-row-background-hover: var(--ctx42-band);
+  --table-row-alt-background: var(--ctx42-low-band);
+  --table-row-alt-background-hover: var(--ctx42-band);
+  --metadata-background: var(--ctx42-low-band);
+  --metadata-border-color: var(--ctx42-idle-frame);
+  --metadata-label-text-color: var(--ctx42-soft);
+  --embed-background: var(--ctx42-low-band);
+
+  /* Callouts take r, g, b. */
+  --callout-default: var(--ctx42-blue-rgb);
+  --callout-info: var(--ctx42-blue-rgb);
+  --callout-tip: var(--ctx42-teal-rgb);
+  --callout-success: var(--ctx42-green-rgb);
+  --callout-warning: var(--ctx42-gold-rgb);
+  --callout-error: var(--ctx42-red-rgb);
+  --callout-important: var(--ctx42-magenta-rgb);
+  --callout-question: var(--ctx42-magenta-rgb);
+  --callout-example: var(--ctx42-orange-rgb);
+  --callout-bug: var(--ctx42-red-rgb);
+  --callout-quote: var(--ctx42-soft-rgb);
+  --callout-summary: var(--ctx42-teal-rgb);
+  --callout-todo: var(--ctx42-blue-rgb);
+  --callout-fail: var(--ctx42-red-rgb);
+  --callout-radius: 2px;
+  --graph-node: var(--ctx42-blue);
+  --graph-node-unresolved: var(--ctx42-muted);
+  --graph-node-focused: var(--ctx42-magenta);
+  --graph-node-tag: var(--ctx42-teal);
+  --graph-node-attachment: var(--ctx42-orange);
+  --graph-line: var(--ctx42-idle-frame);
+  --graph-text: var(--ctx42-body);
+  --canvas-background: var(--ctx42-deep);
+}
+
+/* The active tab and the open file carry the accent bar. */
+
+.workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 0 var(--color-accent);
+}
+
+.workspace-tab-header::before,
+.workspace-tab-header::after {
+  display: none;
+}
+
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+  box-shadow: inset 2px 0 0 0 var(--color-accent);
+}
+
+.theme-dark .nav-folder-title {
+  color: var(--ctx42-folder);
+}
+
+.theme-dark .markdown-rendered :not(pre) > code,
+.theme-dark .cm-inline-code {
+  color: var(--ctx42-inline-code);
+  background-color: var(--ctx42-inline-code-background);
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered h1 {
+  letter-spacing: -0.02em;
+}

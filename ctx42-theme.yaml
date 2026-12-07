@@ -1,0 +1,72 @@
+# ctx42, Night: the color spec of the ctx42 theme. Every ctx42 color lives
+# here once, under a role name; each tool and theme port takes its colors
+# from this file or from a copy of it.
+#
+# The latest version is always this file. Projects that keep a copy (the
+# Obsidian theme) compare their copy's version with it to see they are
+# behind; raise the version by one with every change to this file.
+#
+# Every color must pass these rules:
+# - keep colors muted; never a bright, saturated color for large areas;
+# - tell things apart by lightness, bold, italic, or blue against warm
+#   sand; never by red against green alone, nor blue against purple alone.
+ctx42:
+  version: 1
+
+  # Grounds, darkest to lightest.
+  deep: "#0e0e0e"         # text on a light band, shadows, dimmed splits
+  page: "#141414"         # main ground
+  low_band: "#1c1c1c"     # bars: menu, status line, key bar
+  band: "#242424"         # dialogs, the current item, inline code
+  idle_frame: "#333333"   # frames at rest, input fields
+  focus_frame: "#505058"  # the focused frame and item, selection
+
+  # Text, faintest to brightest.
+  faint: "#585858"        # whitespace marks, faint labels
+  muted: "#6c6c6c"        # comments, disabled text, tips
+  soft: "#a0a0a0"         # secondary text: Obsidian side panels and labels
+  body: "#c8c8c8"         # normal text, the cursor
+  title: "#e1e1e1"        # titles, the current item, key names
+
+  # Colors: muted, and kept apart by lightness and by blue against warm,
+  # never by red against green alone.
+  red: "#c47f6e"          # lines removed, errors, parameters
+  red_bright: "#d6927f"   # broken things: core files, invalid code
+  green: "#7fb3a3"        # lines added, strings
+  green_bright: "#93c4b4"
+  sand: "#c9b98f"         # executables, types
+  gold: "#e0af68"         # marks, notices
+  blue: "#9aa5ce"         # folders, functions
+  blue_bright: "#b0badf"
+  magenta: "#a582ad"      # the accent: hot keys, keywords
+  magenta_bright: "#b896bf"
+  teal: "#a9c9d6"         # builtins, inline code, help text
+  teal_bright: "#bcd8e3"
+  orange: "#cf9a6b"       # numbers and constants (Neovim)
+
+  # Grounds mixed from a color into page; the share is the color's weight.
+  diff_add: "#27312e"     # green at 18%
+  diff_new: "#34443f"     # green at 30%
+  diff_remove: "#342724"  # red at 18%
+  diff_change: "#2c2e35"  # blue at 18%
+  error_bg: "#49342f"     # red at 30%
+
+  # Ghostty's 16 terminal colors, by role, in palette order 0-15. ls and git
+  # pick colors by these numbers: 4 (blue) folders, 3 (sand) executables.
+  ansi:
+    - band
+    - red
+    - green
+    - sand
+    - blue
+    - magenta
+    - teal
+    - body
+    - muted
+    - red_bright
+    - green_bright
+    - gold
+    - blue_bright
+    - magenta_bright
+    - teal_bright
+    - title
